@@ -2,91 +2,195 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Massive Core Dynamics — makers of Sovereign</title>
-<meta name="description" content="An independent games studio in Queensland, Australia. Makers of Sovereign: Crown Rule, a political city builder for iPhone and Android.">
-<meta property="og:title" content="Massive Core Dynamics — makers of Sovereign">
-<meta property="og:description" content="An independent games studio in Queensland, Australia. Makers of Sovereign: Crown Rule, a political city builder for iPhone and Android.">
-<meta property="og:image" content="img/1-build.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sovereign: Crown Rule, a city builder where you can be voted out</title>
+<meta name="description" content="Sovereign: Crown Rule is a political city builder for iPhone, iPad and Android. Build a town over 300 years, win its elections, and keep the job. Free to try, no ads, plays offline.">
+<meta property="og:title" content="Sovereign: Crown Rule">
+<meta property="og:description" content="A city builder where you can be voted out. Free to try on iPhone, a free demo on Android. No ads, plays offline.">
+<meta property="og:image" content="https://www.massivecoredynamics.com/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/brand/icon-32.png">
 <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
-<meta name="theme-color" content="#0F172A">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0d3a40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d3a40;--deep:#08282c;--panel:#124a51;--ink:#f6efdc;--dim:#c9d8d6;--gold:#e8bc4a;--gold2:#c9971f;--line:#2b636a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Baloo 2",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:18px}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:4px}
+.studio-mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.studio-mark svg{width:36px;height:auto;flex:none}
+nav.top .links{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end}
+nav.top .links a{color:var(--dim);text-decoration:none;font-size:15px;padding:10px 0}
+nav.top .links a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.brand img{width:76px;height:76px;border-radius:18px;box-shadow:0 3px 0 var(--deep)}
+.line{font-size:clamp(20px,2.2vw,26px);color:var(--gold);font-weight:600;margin:14px 0 12px}
+.lede{color:var(--dim);max-width:60ch;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--gold);color:#2a1c00;box-shadow:0 3px 0 var(--gold2)}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn small{display:block;font-size:12px;font-weight:400;line-height:1.1}
+.btn span{line-height:1.2}
+.btn.alt{background:var(--panel);color:var(--ink);box-shadow:0 3px 0 var(--deep);border:2px solid var(--line)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--deep);padding:12px 14px}
+.facts b{display:block;font-size:13px;color:var(--gold);font-weight:600}
+.facts span{font-size:15px}
+.phone{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:34px;background:#000;padding:10px;box-shadow:0 0 0 2px var(--line),0 18px 0 -6px var(--deep)}
+.phone video{width:100%;height:100%;border-radius:26px;object-fit:cover;display:block;background:#000}
+.alt-band{background:var(--deep)}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.points div{background:var(--panel);border-radius:14px;padding:18px 18px 16px;border:2px solid var(--line)}
+.points h3{font:700 19px/1.2 "Baloo 2",Inter,sans-serif;margin:0 0 6px;color:var(--gold)}
+.points p{margin:0;color:var(--dim)}
+.rowhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.rowhead h2{margin:0}
+.rowhead p{margin:0;color:var(--dim);max-width:56ch}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--line) transparent}
+.reel figure{flex:0 0 clamp(200px,24vw,260px);scroll-snap-align:start;margin:0}
+.reel video,.reel img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;background:#000;border:2px solid var(--line)}
+.reel figcaption{padding-top:8px;font-size:14px;color:var(--dim)}
+.reel figcaption b{color:var(--ink);display:block;font-size:15px}
+.reel figcaption a{display:inline-block;margin-top:4px;padding:8px 0;font-weight:600}
+.promise{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:2px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--panel)}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.copybox{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:18px}
+.copybox pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,sans-serif;margin:0 0 14px;color:var(--dim)}
+.copybox button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--gold);color:#2a1c00;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--gold2)}
+.dl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px;padding:0;list-style:none}
+.dl a{display:inline-block;padding:8px 0;font-weight:600}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+footer{font-size:14px;color:var(--dim)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+footer a{color:var(--dim);margin-right:18px;display:inline-block;padding:6px 0}
+footer .fine{font-size:13px;margin-top:14px}
+@media(max-width:900px){.points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.points{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero,.contact{grid-template-columns:minmax(0,1fr)}.phone{width:min(78vw,300px)}.hero .phone{order:2}.hero .facts{order:3}}
+@media(max-width:560px){.studio-mark .name{display:none}}
+</style>
 </head>
 <body>
-<div class="wrap">
-<nav class="top">
-  <a class="brand" href="index.html"><svg class="mark" viewBox="20 85 940 405" aria-hidden="true"><polygon fill="#fff" points="30,480 300,95 480,300 370,405 290,300 145,480"/><polygon fill="#fff" points="500,320 720,175 720,310 950,155 950,480 660,480"/><polygon fill="#2563EB" points="300,145 480,300 370,430 270,305"/></svg><span class="name">Massive Core Dynamics</span></a>
-  <div class="links"><a href="index.html#sovereign">Sovereign</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
-</nav>
 
-<header class="hero" id="sovereign">
+<nav class="top band" style="padding-block:0"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding-top:18px">
+  <a class="studio-mark" href="index.html"><svg viewBox="20 85 940 405" aria-hidden="true"><polygon fill="#f6efdc" points="30,480 300,95 480,300 370,405 290,300 145,480"/><polygon fill="#f6efdc" points="500,320 720,175 720,310 950,155 950,480 660,480"/><polygon fill="#e8bc4a" points="300,145 480,300 370,430 270,305"/></svg><span class="name">Massive Core Dynamics</span></a>
+  <div class="links"><a href="#clips">Clips</a><a href="#press">Press</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
+</div></nav>
+
+<section class="band" id="sovereign"><div class="wrap hero">
   <div>
-    <p class="eyebrow">Our game</p>
-    <h1>Build a city.<br><em>Then keep the job.</em></h1>
-    <p class="lede">Sovereign: Crown Rule is a city builder where the voters can remove you. Lay the streets, raise a town from thatch to towers, and govern it through elections, rivals, disasters and the people who want your chair.</p>
-    <div class="app"><img src="img/icon.png" alt="Sovereign app icon"><div><b>Sovereign: Crown Rule</b><span>iPhone, iPad and Android &middot; pay once</span></div></div>
-    <div class="stores">
-      <a class="store" href="https://apps.apple.com/app/id6807393332"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.4-.9-2.4-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.fazel.sovereign"><svg viewBox="0 0 24 24"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11 11.4 2.6 2.7-11.4 6.5 8.8-9.2zm3.9-4.3 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-3 2.9-2.7zM5.8 1.6l11.4 6.5-2.6 2.7-8.8-9.2z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+    <div class="brand"><img src="img/icon.png" alt="Sovereign app icon"><h1>Sovereign: Crown&nbsp;Rule</h1></div>
+    <p class="line">A city builder where you can be voted out.</p>
+    <p class="lede">Lay roads, zone homes and works, and grow a settlement into a modern city over 300 years. Every tax, factory and favour pleases one group and angers another, and they all vote. Lose the count and you lose the town.</p>
+    <div class="btns">
+      <a class="btn" href="https://apps.apple.com/app/id6807393332"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.4-.9-2.4-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Free to try on the</small>App Store</span></a>
+      <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.fazel.sovereign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11 11.4 2.6 2.7-11.4 6.5 8.8-9.2zm3.9-4.3 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-3 2.9-2.7zM5.8 1.6l11.4 6.5-2.6 2.7-8.8-9.2z"/></svg><span><small>Get it on</small>Google Play</span></a>
+      <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.fazel.sovereign.demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11 11.4 2.6 2.7-11.4 6.5 8.8-9.2zm3.9-4.3 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-3 2.9-2.7zM5.8 1.6l11.4 6.5-2.6 2.7-8.8-9.2z"/></svg><span><small>Android</small>Free demo</span></a>
+    </div>
+    <div class="facts">
+      <div><b>Platforms</b><span>iPhone, iPad, Android</span></div>
+      <div><b>Price</b><span>Free to try on iPhone, a free demo on Android. A$4.99 for the whole game</span></div>
+      <div><b>The deal</b><span>No ads, no timers, nothing else to buy. Plays offline</span></div>
+      <div><b>Genre</b><span>City builder, political strategy</span></div>
     </div>
   </div>
-  <div class="phones">
-    <img src="img/1-build.webp" alt="A town in the Modern age, with the build menu below">
-    <img src="img/6-catastrophe.webp" alt="A tornado crossing the town">
-  </div>
-</header>
+  <div class="phone"><video src="media/clips/votedout.mp4" poster="media/clips/votedout.jpg" autoplay muted loop playsinline controls aria-label="Clip: a town lost at the count by one seat"></video></div>
+</div></section>
 
-<section>
-  <h2>Where you build is half of it.</h2>
-  <p class="sub">The other half is everyone who lives there. Twenty-one seats, five voting blocs, a rival on every grievance, and a right hand who has the garrison.</p>
-  <div class="gallery">
-    <img src="img/2-voted-out.webp" alt="Election night: defeated, 9 of 21 seats" loading="lazy">
-    <img src="img/4-chamber.webp" alt="The chamber: seats by bloc" loading="lazy">
-    <img src="img/5-ages.webp" alt="The same town across four ages" loading="lazy">
-    <img src="img/7-garrison.webp" alt="A decision card: the garrison" loading="lazy">
-    <img src="img/1-build.webp" alt="Building the town" loading="lazy">
-    <img src="img/6-catastrophe.webp" alt="A tornado" loading="lazy">
+<section class="band alt-band"><div class="wrap">
+  <h2>What makes it different</h2>
+  <div class="points">
+    <div><h3>Elections you can lose</h3><p>The town splits into wards drawn from the homes you build. Each ward votes on what it lives with, and a named rival campaigns on your weakest issue. Lose the count by one seat and the town is someone else's.</p></div>
+    <div><h3>Start with a whole country</h3><p>Begin on bare ground, or as a nation: a capital, a second city up the road, a state and a country, with three offices to hold.</p></div>
+    <div><h3>Every policy is a vote</h3><p>Policies are bills through a 21-seat chamber. Count the votes, trade for the ones you lack, or rule by decree and watch reform pressure build.</p></div>
+    <div><h3>Disasters you see coming</h3><p>Tornadoes, cyclones, eruptions and a meteor with eleven weeks' warning. Prepare the town, or don't.</p></div>
+    <div><h3>A sky worth watching</h3><p>Northern lights, eclipses as rare as real ones, and wildlife up close: deer, foxes on the hunt, eagles diving, ducks and their young.</p></div>
+    <div><h3>Made to respect players</h3><p>One purchase, no ads, no energy timers, no account. It plays offline and the saves are yours.</p></div>
   </div>
-</section>
+</div></section>
 
-<section>
-  <div class="features">
-    <div class="card"><h3>Placement matters</h3><p>Works upwind poison the houses, a school three streets away is a school nobody attends. Seven overlays show what you actually built.</p></div>
-    <div class="card"><h3>You can lose office</h3><p>Elections are uncertain and towns tire of a government. Lose the chamber and the game is over, with a named rival who took it on a named cause.</p></div>
-    <div class="card"><h3>Four ages and beyond</h3><p>Settlement, Colonial, Industrial and Modern, then automation: rail, highways, data centres and the question of what work is for.</p></div>
-    <div class="card"><h3>Seen coming</h3><p>Tornadoes, cyclones, eruptions and meteors arrive with weeks of warning, and strike on the music's climax.</p></div>
-    <div class="card"><h3>Six institutions</h3><p>The chamber, the courts, the church, the unions, the colleges and the traditional owners, each with its own grievance and its own power.</p></div>
-    <div class="card"><h3>Retire with honour</h3><p>Survive long enough, keep the town behind you, and step down on your own terms with a legacy worth reading.</p></div>
-  </div>
-</section>
+<section class="band" id="clips"><div class="wrap">
+  <div class="rowhead"><div><h2>Clips</h2><p>Seven short clips filmed from the game, with the developer's own music. Press and creators are welcome to use them.</p></div>
+    <div class="nav"><button data-r="reelClips" data-d="-1" aria-label="Previous clips">&#8249;</button><button data-r="reelClips" data-d="1" aria-label="Next clips">&#8250;</button></div></div>
+  <div class="reel" id="reelClips"></div>
+</div></section>
 
-<section>
-  <h2>Try it free. Pay once. That is the whole deal.</h2>
+<section class="band alt-band" id="shots"><div class="wrap">
+  <div class="rowhead"><div><h2>Screenshots</h2><p>From the current version. Each one downloads at full size (1080&times;1920).</p></div>
+    <div class="nav"><button data-r="reelShots" data-d="-1" aria-label="Previous screenshots">&#8249;</button><button data-r="reelShots" data-d="1" aria-label="Next screenshots">&#8250;</button></div></div>
+  <div class="reel" id="reelShots"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Try it free. One purchase. That's the whole deal.</h2>
   <div class="promise"><span class="pill">Free to try</span><span class="pill">No ads</span><span class="pill">No timers</span><span class="pill">One purchase, for good</span><span class="pill">Plays offline</span><span class="pill">Collects nothing</span></div>
-</section>
+</div></section>
 
-<section class="studio">
+<section class="band alt-band" id="press"><div class="wrap contact">
   <div>
-    <p class="eyebrow">The studio</p>
-    <h2>Massive Core Dynamics</h2>
-    <p class="motto">Building a more capable tomorrow.</p>
-    <p class="sub">An independent studio in Queensland, Australia, making games that respect the player's time and money: deep systems, honest prices, nothing in the way.</p>
+    <h2>Press and creators</h2>
+    <p class="lede">Massive Core Dynamics is one developer in Queensland, Australia. Sovereign started from one question: what would a city builder be like if you could actually lose the job? It has four ages, four landscapes, a Supreme Court, notable fortunes, a space programme and a filmed opening, and it is updated almost every week.</p>
+    <p class="lede">For a code for the full game, an interview or anything else, write to <a href="mailto:hello@massivecoredynamics.com"><b>hello@massivecoredynamics.com</b></a>.</p>
+    <ul class="dl">
+      <li><a href="media/full/icon-1024.png" download>App icon (1024 px)</a></li>
+      <li><a href="media/full/feature-1024x500.png" download>Banner (1024&times;500)</a></li>
+      <li><a href="#clips">Clips</a></li>
+      <li><a href="#shots">Screenshots</a></li>
+    </ul>
   </div>
-  <div>
-    <div class="box">
-      <p><b>Contact</b><br><a href="mailto:hello@massivecoredynamics.com">hello@massivecoredynamics.com</a></p>
-      <p style="margin-bottom:0"><b>Help with Sovereign</b><br><a href="support.html">Support and common questions</a></p>
-    </div>
+  <div class="copybox">
+    <pre id="sheet">Sovereign: Crown Rule
+A city builder where you can be voted out.
+Developer: Massive Core Dynamics (Queensland, Australia)
+Platforms: iPhone, iPad, Android
+Price: free to try on iPhone, a free demo on Android; A$4.99 (about US$2.99) for the whole game. No ads, no timers, offline.
+App Store: https://apps.apple.com/app/id6807393332
+Google Play: https://play.google.com/store/apps/details?id=com.fazel.sovereign
+Press kit: https://www.massivecoredynamics.com/#press
+Contact: hello@massivecoredynamics.com</pre>
+    <button id="copy">Copy the fact sheet</button>
+    <p class="note" id="copied" aria-live="polite"></p>
   </div>
-</section>
-<footer>
+</div></section>
+
+<footer class="band"><div class="wrap">
   <div class="row">
     <div><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:hello@massivecoredynamics.com">Contact</a></div>
-    <div>&copy; 2026 Massive Core Dynamics &middot; Queensland, Australia</div>
+    <div>&copy; 2026 Massive Core Dynamics &middot; Queensland, Australia &middot; Building a more capable tomorrow.</div>
   </div>
-</footer>
-</div>
+  <p class="fine">All places, peoples, faiths, festivals and characters in the game are fictional and are not meant to resemble any real nation, people or belief.</p>
+</div></footer>
+
+<script>
+{
+const CLIPS=[['build','Watch a city grow','Bare ground to a modern city over four ages. 18 s'],['votedout','Voted out by one seat','Election night, counted ward by ward. 16 s'],['disaster','Meteor in eleven weeks','A warning, the preparations, the strike. 15 s'],['nation','Start as a country','Two cities, a state and three offices. 19 s'],['aurora','Northern lights','A winter night over the town. 18 s'],['policy','Every policy is a vote','A pension bill through the chamber. 17 s'],['sky','A total eclipse','One town in thirty ever sees one. 18 s']];
+const SHOTS=[['1-build','Building the town'],['2-voted-out','Election night'],['3-choices','A decision card'],['4-catastrophe','A tornado'],['5-eclipse','A total eclipse'],['6-time-out','Time out by the water'],['7-nation','A new nation'],['9-reign','Your reign in thirty seconds'],['10-radar','The airfield radar'],['11-region','The region map']];
+document.getElementById('reelClips').innerHTML=CLIPS.map(([k,t,d])=>`<figure><video src="media/clips/${k}.mp4" poster="media/clips/${k}.jpg" preload="none" muted loop playsinline controls aria-label="${t}"></video><figcaption><b>${t}</b>${d}<br><a href="media/clips/${k}.mp4" download="sovereign-${k}.mp4">Download</a></figcaption></figure>`).join('');
+document.getElementById('reelShots').innerHTML=SHOTS.map(([k,t])=>`<figure><img src="media/shots/${k}.jpg" alt="${t}" loading="lazy"><figcaption><b>${t}</b><a href="media/full/${k}.png" download="sovereign-${k}.png">Download</a></figcaption></figure>`).join('');
+const go=(r,d)=>r.scrollBy({left:d*r.clientWidth*.8,behavior:'smooth'});
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(document.getElementById(b.dataset.r),+b.dataset.d)));
+document.querySelectorAll('.reel').forEach(r=>{r.tabIndex=0;r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(r,e.key==='ArrowRight'?1:-1);}});});
+document.querySelectorAll('#reelClips video').forEach(v=>{v.addEventListener('mouseenter',()=>v.play().catch(()=>{}));v.addEventListener('mouseleave',()=>v.pause());});
+const out=document.getElementById('copied');
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('sheet').textContent);out.textContent='Copied.';}catch(e){out.textContent='Select the text above and copy it.';}});
+}
+</script>
 </body>
 </html>
